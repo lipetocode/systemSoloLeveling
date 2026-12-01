@@ -45,6 +45,7 @@ function loadState(storage=localStorage) {
     state.bonuses=Object.fromEntries(bonusKeys.map(k=>[k,Number.isSafeInteger(state.bonuses?.[k])&&state.bonuses[k]>=0&&state.bonuses[k]<=100000?state.bonuses[k]:0]));
     state.completed=Array.isArray(state.completed)?[...new Set(state.completed.filter(id=>QUESTS.some(q=>q.id===id)))]:[];
     if(state.day!==localDay()){state.day=localDay();state.completed=[];}
+    if(state.questEngine && !SystemQuestEngine.valid(state.questEngine)) delete state.questEngine;
     return state;
   } catch {return defaults();}
 }
@@ -95,9 +96,12 @@ function importBackup(raw){
 
 const $=id=>document.getElementById(id);
 let state=loadState();
-function persist(){if(!saveState(state)) M.toast({html:'Não foi possível salvar neste navegador.'});}
+function persist(){state=SystemQuestEngine.update(state,localDay());if(!saveState(state)) M.toast({html:'Não foi possível salvar neste navegador.'});}
 function render(){
   const p=playerView(state);
+  const weekly=$('weeklyQuestList');weekly.replaceChildren();
+  for(const q of SystemQuestEngine.view(state,localDay())){const item=document.createElement('div');item.className='history-item';const label=document.createElement('span');label.textContent=q.title+' · '+Math.min(q.progress,q.goal)+'/'+q.goal;const reward=document.createElement('strong');reward.textContent=q.rewarded?'RECOMPENSADA': '+'+q.xp+' XP';item.append(label,reward);weekly.append(item);}
+  $('recoveryCheck').checked=state.questEngine?.days?.[localDay()]?.recovery===true;
   $('playerName').textContent=p.name;
   $('playerClass').textContent=`CLASSE: ${p.playerClass}`;
   $('level').textContent=p.level;
@@ -145,6 +149,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     try {state=editPlayer(state,$('nameInput').value,$('classInput').value);} catch(err){M.toast({html:err.message});return;}
     persist();render();M.Modal.getInstance($('profileModal')).close();M.toast({html:'Perfil atualizado!'});
   });
+  $('recoveryCheck').addEventListener('change',e=>{state=SystemQuestEngine.update(state,localDay(),e.target.checked);persist();render();});
   $('resetDay').addEventListener('click',()=>{
     if(!window.confirm('Desmarcar as missões de hoje e remover o XP recebido por elas?'))return;
     state=resetMissions(state);persist();render();M.toast({html:'Missões reiniciadas.'});
@@ -157,7 +162,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('backupFile').addEventListener('change',async e=>{
     const file=e.target.files?.[0];if(!file)return;
     try{if(file.size>500000)throw new Error('Backup maior que 500 KB');const next=importBackup(await file.text());if(!confirm('Substituir os dados atuais pelo backup?'))return;
-      if(!saveState(next))throw new Error('Não foi possível salvar o backup');state=next;render();M.toast({html:'Backup importado com sucesso!'});
+      if(!saveState(next))throw new Error('Não foi possível salvar o backup');state=next;persist();render();M.toast({html:'Backup importado com sucesso!'});
     }catch(error){M.toast({html:error.message});}finally{e.target.value='';}
   });
   persist();render();

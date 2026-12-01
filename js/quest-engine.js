@@ -1,0 +1,11 @@
+/* Incremental quest engine: weekly bonuses, independent of legacy daily rewards. */
+(function(root){
+'use strict';
+const catalog=[{id:'weekly-training',title:'Iron Discipline — semana',goal:5,xp:300,source:'workout'},{id:'weekly-recovery',title:'Strategic Recovery',goal:2,xp:100,source:'recovery'}];
+function week(day){const d=new Date(day+'T12:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(+d)||d.toISOString().slice(0,10)!==day)throw Error('Data inválida');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);}
+function update(state,day,recovery){const w=week(day),old=state.questEngine||{},days={...(old.days||{})},previous=days[day]||{};days[day]={workout:state.day===day&&state.completed.includes('workout'),recovery:recovery===undefined?previous.recovery===true:recovery===true};const ledger={...(old.ledger||{})};let delta=0,count=0;const events=[];for(const q of catalog){const n=Object.keys(days).filter(d=>week(d)===w&&days[d][q.source]===true).length;const key=w+':'+q.id;const before=ledger[key]===true,after=n>=q.goal;if(before!==after){ledger[key]=after;delta+=after?q.xp:-q.xp;count+=after?1:-1;events.push({id:key+':'+(after?'grant':'reverse'),day,mission:q.title,delta:after?q.xp:-q.xp});}}
+return {...state,questEngine:{days,ledger},xp:Math.max(0,state.xp+delta),totalXp:Math.max(0,state.totalXp+delta),totalQuests:Math.max(0,state.totalQuests+count),history:[...events,...(state.history||[])].slice(0,30)};}
+function view(state,day){const w=week(day),data=state.questEngine||{};return catalog.map(q=>({...q,progress:Object.keys(data.days||{}).filter(d=>week(d)===w&&data.days[d][q.source]===true).length,rewarded:data.ledger?.[w+':'+q.id]===true}));}
+function valid(data){if(!data||typeof data!=='object'||!data.days||!data.ledger)return false;try{return Object.entries(data.days).every(([d,v])=>{week(d);return typeof v.workout==='boolean'&&typeof v.recovery==='boolean';})&&Object.entries(data.ledger).every(([k,v])=>typeof v==='boolean'&&catalog.some(q=>k.endsWith(':'+q.id)&&week(k.slice(0,10))===k.slice(0,10)&&k===k.slice(0,10)+':'+q.id));}catch{return false;}}
+const api={week,update,view,valid};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SystemQuestEngine=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
