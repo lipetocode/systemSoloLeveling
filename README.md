@@ -1,6 +1,11 @@
-# SYSTEM v0.6.0-alpha.1 — Quest Engine
+# SYSTEM v0.6.0-alpha.1.1 — Weekly Quest CSS Hotfix
 
 Prévia de 01/12/2026, baseada na v0.5.2 homologada. Não é a versão final 0.6.0.
+
+## Hotfix visual (01/12/2026)
+- Cards semanais, contraste de XP, checkbox escuro com estado marcado e foco de teclado, ajustes mobile.
+- JavaScript e dados preservados; cache de CSS atualizado.
+- 33/33 testes automatizados aprovados novamente no hotfix. A tentativa de abrir Chromium excedeu o tempo limite; homologação visual pendente.
 
 ## Novidades
 - Missões semanais: cinco dias distintos com a missão manual de treino concluída (+300 XP), dois dias de recuperação registrados (+100 XP). Semana começa na segunda-feira.
