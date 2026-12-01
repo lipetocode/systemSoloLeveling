@@ -1,3 +1,19 @@
+# SYSTEM v0.6.0-alpha.1 — Quest Engine
+
+Prévia de 01/12/2026, baseada na v0.5.2 homologada. Não é a versão final 0.6.0.
+
+## Novidades
+- Missões semanais: cinco dias distintos com a missão manual de treino concluída (+300 XP), dois dias de recuperação registrados (+100 XP). Semana começa na segunda-feira.
+- Recompensa automática única por objetivo e semana; desmarcar atividade do dia pode reverter o bônus.
+- Missões diárias antigas e seus valores mantidos. Não há integração automática com sessões nesta prévia.
+- O dia atual pode contar se a missão manual já estiver marcada; dias anteriores à atualização não são reconstruídos.
+- Estado semanal incluído no backup do jogador; importar substitui o estado, não mescla. Exporte também o backup de treinos.
+- Abra index.html localmente ou publique os arquivos da pasta SYSTEM na raiz do GitHub Pages. Faça backup antes de atualizar.
+- Execute `npm test` (Node.js); 33 testes aprovados nesta entrega, sem teste visual em navegador.
+- Pendentes: integração com sessões, missões especiais, streaks, testes de interface e importação integrada.
+
+## Documentação histórica da base v0.5.2
+
 # SYSTEM v0.5.2 — Workout Sessions
 
 Aplicativo de acompanhamento de treinos inspirado na progressão RPG de Solo Leveling. HTML, CSS e JavaScript, com camada local compatível com os componentes Materialize utilizados. Prazo previsto para a versão 1.0: 31/12/2026.
