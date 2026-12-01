@@ -43,5 +43,19 @@
 #treinos .session-exercise .outline-btn{width:auto;min-height:44px;line-height:1.3;padding:10px;white-space:normal;font-size:.68rem}
 #treinos .session-totals{padding:14px;background:#0b172a;border:1px solid var(--border);border-radius:6px;color:var(--cyan);line-height:1.7;overflow-wrap:anywhere}
 @media(max-width:650px){#treinos .session-form,#treinos .session-exercise-fields{grid-template-columns:minmax(0,1fr)}#treinos .session-set{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.recovery-check{display:flex;align-items:center;gap:10px;padding:12px 0;color:var(--text)}
-.recovery-check input{appearance:auto;position:static;opacity:1;pointer-events:auto;width:20px;height:20px;accent-color:var(--cyan)}
+/* Weekly Quest UI hotfix — scoped to the weekly panel. */
+.panel[aria-labelledby="weeklyHeading"] > .quest-sub{font-size:.86rem;line-height:1.6;margin:12px 0 20px}
+#weeklyQuestList{display:grid;gap:10px;margin-bottom:16px}
+#weeklyQuestList .history-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;background:#0b172a;border:1px solid var(--border);border-radius:8px;font-size:.9rem;color:var(--text);line-height:1.5}
+#weeklyQuestList .history-item span{min-width:0;overflow-wrap:anywhere;font-weight:600}
+#weeklyQuestList .history-item strong{color:var(--cyan);font-size:.78rem;letter-spacing:.5px;flex-shrink:0}
+.recovery-check{display:flex;align-items:center;gap:12px;min-height:54px;padding:14px 16px;border:1px solid #37618c;border-radius:8px;background:#0b172a;color:var(--text);font-size:.9rem;line-height:1.5;cursor:pointer}
+.recovery-check:hover{border-color:var(--cyan);background:#112842}
+.recovery-check input{appearance:none;-webkit-appearance:none;position:static;opacity:1;pointer-events:auto;display:grid;place-content:center;flex:0 0 22px;width:22px;height:22px;margin:0;border:1px solid #55d9ff;border-radius:5px;background:#101b30;cursor:pointer}
+.recovery-check input::before{content:"";width:6px;height:11px;border:solid #8affd7;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0)}
+.recovery-check input:checked{background:#19594e;border-color:#43c9ac}
+.recovery-check input:checked::before{transform:rotate(45deg) scale(1)}
+.recovery-check:has(input:checked){border-color:#43c9ac;background:#102b2e;color:#a5f3d8}
+.recovery-check input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:480px){#weeklyQuestList .history-item{padding:12px;gap:8px;font-size:.82rem}#weeklyQuestList .history-item strong{font-size:.72rem}.recovery-check{padding:12px;font-size:.85rem}}
+@media(forced-colors:active){.recovery-check input{appearance:auto;-webkit-appearance:auto}.recovery-check input::before{display:none}}
