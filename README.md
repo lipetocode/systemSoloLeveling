@@ -1,3 +1,16 @@
+# SYSTEM v0.6.0-rc.1 — Quest System
+
+Entrega de 04/12/2026, candidata à versão final da Sprint 04.
+- Base: ZIP beta.1 recuperado; CSS, módulo de treinos e chaves de armazenamento preservados.
+- Correção da renovação diária com página aberta: verificação a cada 30 segundos e antes de persistir ou alterar missões. XP acumulado não é zerado.
+- Registros futuros não contam para metas semanais na data consultada.
+- Missões diárias continuam manuais; semanais e The Awakening integradas às sessões elegíveis; streak informativo.
+- Node.js 22: 42 testes aprovados, incluindo dois novos cenários de datas futuras. Sintaxe de todos os scripts verificada. Chromium excedeu o tempo limite; interface, virada de dia em navegador e restauração integrada ainda precisam de homologação.
+- Exporte os backups do jogador e dos treinos antes de atualizar. Extraia o ZIP e publique o conteúdo da pasta SYSTEM na raiz do GitHub Pages. Para uso local, abra index.html. Não há dependências externas novas. Os dois armazenamentos não têm transação atômica.
+- Commit sugerido: `Release v0.6.0-rc.1 - Quest System stabilization`.
+
+## Histórico
+
 # SYSTEM v0.6.0-beta.1 — Special Quests & Streaks
 
 - Base recuperada: ZIP alpha.2; CSS e chaves de armazenamento preservados.

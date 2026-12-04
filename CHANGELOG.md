@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-rc.1 — 2026-12-04
+- Renovação diária com página aberta e antes de alterações.
+- Exclusão de datas futuras da contagem semanal.
+- Dois novos testes; 42 aprovados. CSS e módulo de treinos preservados.
+- Candidata à homologação; Chromium excedeu o tempo limite.
+
 ## 0.6.0-beta.1 — 2026-12-03
 - Missão especial The Awakening com recompensa reversível de 500 XP por dez dias elegíveis.
 - Sequência informativa incluindo recuperação; sem bônus adicional.
