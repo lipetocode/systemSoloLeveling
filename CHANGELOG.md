@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0-beta.1 — 2026-12-03
+- Missão especial The Awakening com recompensa reversível de 500 XP por dez dias elegíveis.
+- Sequência informativa incluindo recuperação; sem bônus adicional.
+- Três testes novos; 40 aprovados. CSS preservado; homologação em navegador pendente.
+
+## 0.6.0-alpha.2 — 2026-12-02
+- Integração de sessões efetivas com missão semanal, sem duplicação com missão manual.
+- Reavaliação após alterações e importação; exclusão de sessões preexistentes na ativação.
+- Quatro testes novos; 37 aprovados. CSS preservado; validação no navegador pendente.
+
 ## 0.6.0-alpha.1.1 — 2026-12-01
 - Hotfix CSS localizado nas missões semanais e recuperação.
 - Sem alterações no JavaScript ou armazenamento.

@@ -1,3 +1,28 @@
+# SYSTEM v0.6.0-beta.1 — Special Quests & Streaks
+
+- Base recuperada: ZIP alpha.2; CSS e chaves de armazenamento preservados.
+- The Awakening: +500 XP por dez datas distintas de sessões efetivas elegíveis após ativação da integração alpha.2. Sem duplicação; exclusão ou edição pode reverter o bônus, recuperável ao atingir novamente a meta.
+- Sequência informativa: dias consecutivos de treino efetivo, missão manual de treino ou recuperação registrada; inclui ontem se hoje ainda não houver atividade. Sem XP adicional.
+- XP diário permanece manual. Não há meta obrigatória de treino diário.
+- Execute `npm test` (Node.js); 40 testes aprovados em 03/12/2026. Sintaxe dos scripts principais verificada. Navegador e restauração integrada ainda não homologados.
+- Antes de publicar, exporte os dois backups. Extraia o ZIP e envie o conteúdo de SYSTEM à raiz do repositório. Abra index.html localmente ou use GitHub Pages. Armazenamentos locais de origens distintas não são compartilhados.
+
+## Histórico da documentação
+
+# SYSTEM v0.6.0-alpha.2 — Workout & Quest Integration
+
+## Entrega de 02/12/2026
+- Base: alpha.1.1 CSS Hotfix, recuperada do ZIP anterior; CSS preservado.
+- Sessões novas com ao menos uma série efetiva contam automaticamente para Iron Discipline, uma vez por dia. A missão manual continua disponível e não duplica a contagem semanal.
+- Sessões existentes na primeira ativação, anteriores à ativação, futuras ou apenas preparatórias/não classificadas não contam. A ativação é registrada no estado do jogador.
+- Salvar, editar, excluir ou importar sessões recalcula a missão semanal, inclusive semanas anteriores afetadas. A exclusão pode reverter o bônus se não houver outra atividade válida naquele dia. XP diário permanece manual.
+- Exporte os dois backups antes de atualizar; restaure jogador e treinos correspondentes. Importar treinos substitui o histórico e pode alterar recompensas semanais. Não há transação atômica entre os dois armazenamentos.
+- Extraia a pasta SYSTEM e publique seu conteúdo na raiz do GitHub Pages, ou abra index.html localmente. Sem novas dependências externas.
+- `npm test`: 37 testes aprovados em 02/12; sintaxe dos scripts principais verificada. Navegador e publicação não testados nesta entrega.
+- Pendentes: homologação integrada no navegador, missões especiais, streaks e política de restauração integrada.
+
+## Histórico da versão anterior
+
 # SYSTEM v0.6.0-alpha.1.1 — Weekly Quest CSS Hotfix
 
 Prévia de 01/12/2026, baseada na v0.5.2 homologada. Não é a versão final 0.6.0.
