@@ -98,7 +98,8 @@ const $=id=>document.getElementById(id);
 let state=loadState();
 let currentSessions=null;
 document.addEventListener('system:workouts',e=>{currentSessions=e.detail;persist();render();});
-function persist(){state=SystemQuestEngine.update(state,localDay());if(currentSessions!==null)state=SystemQuestEngine.syncSessions(state,currentSessions,localDay());state=SystemQuestEngine.syncSpecial(state,localDay());if(!saveState(state)) M.toast({html:'Não foi possível salvar neste navegador.'});}
+function rollover(){const day=localDay();if(state.day!==day){state={...state,day,completed:[]};return true;}return false;}
+function persist(){rollover();state=SystemQuestEngine.update(state,localDay());if(currentSessions!==null)state=SystemQuestEngine.syncSessions(state,currentSessions,localDay());state=SystemQuestEngine.syncSpecial(state,localDay());if(!saveState(state)) M.toast({html:'Não foi possível salvar neste navegador.'});}
 function render(){
   const p=playerView(state);
   const weekly=$('weeklyQuestList');weekly.replaceChildren();
@@ -132,7 +133,7 @@ function render(){
     const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',`${done?'Desmarcar':'Concluir'} missão: ${q.title}`);button.setAttribute('aria-pressed',String(done));
     const icon=document.createElement('i');icon.className='material-icons';icon.textContent=done?'check':'add';button.append(icon);
     button.addEventListener('click',()=>{
-      const result=changeMission(state,q.id);state=result.state;persist();render();
+      rollover();const result=changeMission(state,q.id);state=result.state;persist();render();
       M.toast({html:result.done?'Missão desmarcada':`Missão concluída! +${q.xp} XP`});
     });
     const info=document.createElement('div');info.className='quest-info';
@@ -158,7 +159,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('recoveryCheck').addEventListener('change',e=>{state=SystemQuestEngine.update(state,localDay(),e.target.checked);persist();render();});
   $('resetDay').addEventListener('click',()=>{
     if(!window.confirm('Desmarcar as missões de hoje e remover o XP recebido por elas?'))return;
-    state=resetMissions(state);persist();render();M.toast({html:'Missões reiniciadas.'});
+    rollover();state=resetMissions(state);persist();render();M.toast({html:'Missões reiniciadas.'});
   });
   $('exportBackup').addEventListener('click',()=>{
     const blob=new Blob([exportBackup(state)],{type:'application/json'});
@@ -172,8 +173,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     }catch(error){M.toast({html:error.message});}finally{e.target.value='';}
   });
   persist();render();
+  setInterval(()=>{if(rollover()){persist();render();}},30000);
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden && state.day!==localDay()){state={...state,day:localDay(),completed:[]};persist();render();}
+    if(!document.hidden && rollover()){persist();render();}
   });
 });
 
