@@ -96,11 +96,17 @@ function importBackup(raw){
 
 const $=id=>document.getElementById(id);
 let state=loadState();
-function persist(){state=SystemQuestEngine.update(state,localDay());if(!saveState(state)) M.toast({html:'Não foi possível salvar neste navegador.'});}
+let currentSessions=null;
+document.addEventListener('system:workouts',e=>{currentSessions=e.detail;persist();render();});
+function persist(){state=SystemQuestEngine.update(state,localDay());if(currentSessions!==null)state=SystemQuestEngine.syncSessions(state,currentSessions,localDay());state=SystemQuestEngine.syncSpecial(state,localDay());if(!saveState(state)) M.toast({html:'Não foi possível salvar neste navegador.'});}
 function render(){
   const p=playerView(state);
   const weekly=$('weeklyQuestList');weekly.replaceChildren();
   for(const q of SystemQuestEngine.view(state,localDay())){const item=document.createElement('div');item.className='history-item';const label=document.createElement('span');label.textContent=q.title+' · '+Math.min(q.progress,q.goal)+'/'+q.goal;const reward=document.createElement('strong');reward.textContent=q.rewarded?'RECOMPENSADA': '+'+q.xp+' XP';item.append(label,reward);weekly.append(item);}
+  const special=SystemQuestEngine.specialView(state,localDay());
+  $('specialProgress').textContent=Math.min(special.progress,special.goal)+'/'+special.goal+' dias de treino efetivo';
+  $('specialReward').textContent=special.rewarded?'RECOMPENSADA':'+500 XP';
+  $('streakCount').textContent=special.streak+' dia(s)';
   $('recoveryCheck').checked=state.questEngine?.days?.[localDay()]?.recovery===true;
   $('playerName').textContent=p.name;
   $('playerClass').textContent=`CLASSE: ${p.playerClass}`;
