@@ -1,3 +1,38 @@
+# SYSTEM v0.7.0-alpha.4 — Muscle Group Analytics
+
+09/12/2026: distribuição de séries efetivas por grupo cadastrado, percentual do total e volume efetivo (carga × repetições). Barras relativas ao grupo com mais séries. Filtros inclusivos compartilhados. Cada série conta uma vez; músculos secundários não são estimados. Grupos não informados, Corpo inteiro e Outro permanecem separados. Séries preparatórias e não classificadas não entram nesta análise. Sem alterações de armazenamento ou novas dependências.
+
+- Base: ZIP alpha.3 de 08/12, 51 testes aprovados antes da alteração.
+- Validação: Node.js 22.16.0, 54/54 testes aprovados; sintaxe JS verificada. Navegador e GitHub Pages não testados nesta entrega.
+- Exporte os backups do jogador e treinos; extraia o ZIP e publique o conteúdo de SYSTEM na raiz do repositório. Para uso local, abra index.html. Execute `npm test` para reproduzir a suíte.
+- Homologação: confira grupos, contagens, percentuais, filtros, estado vazio, atualização após edição/exclusão, layout mobile, XP e persistência em ambos os ambientes.
+
+# SYSTEM v0.7.0-alpha.3 — Exercise Progress
+
+08/12/2026: evolução da maior carga efetiva diária por exercício, volume efetivo e contagem de séries. Filtros inclusivos compartilhados; nomes agrupados por caixa e espaços, sem unificar grafias diferentes. A carga segue a convenção do registro original. Sem novas dependências ou armazenamento. Execute `npm test` (51 testes aprovados). Homologação visual pendente. Exporte ambos os backups antes de atualizar.
+
+# SYSTEM v0.7.0-alpha.2 — Daily Volume
+
+07/12/2026: gráfico de barras de volume total e efetivo por dia, com escala comum, filtros inclusivos e atualização após alterações de treino. Apenas dias registrados; sem novas dependências ou armazenamento. Abra index.html localmente ou publique o conteúdo da pasta SYSTEM na raiz do GitHub Pages. Exporte backups antes da atualização. Execute `npm test` na raiz (48 testes aprovados nesta entrega); homologação visual pendente.
+
+# SYSTEM v0.7.0-alpha.1.1 — Analytics CSS Hotfix
+
+04/12/2026 — Filtros de data escuros, labels acima dos campos, botão alinhado e indicadores responsivos. JavaScript e armazenamento inalterados. 45 testes Node aprovados; homologação visual pendente. Exporte os backups antes de publicar o conteúdo da pasta SYSTEM na raiz do GitHub.
+
+## Histórico
+
+# SYSTEM v0.7.0-alpha.1 — Analytics Foundation
+
+Entrega antecipada de 04/12/2026. Base: RC.1, funcionamento confirmado pelo usuário; não houve homologação individual de todos os critérios.
+- Painel somente leitura com sessões, dias distintos, volume total/efetivo e séries por classificação; filtros de data inclusivos. Volume = carga registrada × repetições; séries não classificadas entram apenas no volume total.
+- Atualização após alterações/importação de treinos. Sem novas chaves de armazenamento ou alterações no XP. CSS anterior preservado com estilos adicionais restritos ao painel.
+- 45 testes Node aprovados (42 anteriores + 3 novos). Interface em navegador ainda não testada.
+- Gráficos, recordes, grupos musculares e filtros por exercício ficam para próximas builds.
+- Exporte ambos os backups antes de atualizar. Publique o conteúdo de SYSTEM na raiz do GitHub Pages ou abra index.html localmente. Execute npm test para repetir os testes.
+- Commit: `Release v0.7.0-alpha.1 - Analytics foundation`.
+
+## Histórico
+
 # SYSTEM v0.6.0-rc.1 — Quest System
 
 Entrega de 04/12/2026, candidata à versão final da Sprint 04.

@@ -7,16 +7,17 @@
   <title>SYSTEM | Player Status</title>
   <link rel="stylesheet" href="css/local-ui.css">
   
-  <link rel="stylesheet" href="css/style.css?v=0.6.0-rc.1">
+  <link rel="stylesheet" href="css/style.css?v=0.7.0-alpha.4">
   <script defer src="js/local-ui.js"></script>
-  <script defer src="js/quest-engine.js?v=0.6.0-rc.1"></script>
-  <script defer src="js/system-classic.js?v=0.6.0-rc.1"></script>
-  <script defer src="js/workouts.js?v=0.6.0-rc.1"></script>
+  <script defer src="js/quest-engine.js?v=0.7.0-alpha.4"></script>
+  <script defer src="js/system-classic.js?v=0.7.0-alpha.4"></script>
+  <script defer src="js/workouts.js?v=0.7.0-alpha.4"></script>
+  <script defer src="js/analytics.js?v=0.7.0-alpha.4"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#inicio" aria-label="SYSTEM início"><span class="brand-mark">◆</span> SYSTEM <span class="version">v0.6.0-rc.1</span></a>
+      <a class="brand" href="#inicio" aria-label="SYSTEM início"><span class="brand-mark">◆</span> SYSTEM <span class="version">v0.7.0-alpha.4</span></a>
       <span class="connection"><span class="online-dot"></span> PLAYER ONLINE</span>
     </div>
   </header>
@@ -76,7 +77,14 @@
       <div class="workout-buttons"><button type="button" class="btn-flat outline-btn" id="exportWorkouts">EXPORTAR TREINOS</button><button type="button" class="btn-flat outline-btn" id="importWorkouts">IMPORTAR TREINOS</button><input type="file" id="workoutFile" accept=".json,application/json" hidden></div>
       <div id="workoutList" class="workout-list" aria-live="polite"></div>
     </section>
-    <footer>PROJECT SYSTEM · BUILD 0.6.0-rc.1 · SEUS DADOS FICAM NESTE NAVEGADOR</footer>
+    <section class="panel workout-panel" aria-labelledby="analyticsHeading">
+      <div class="panel-heading"><span id="analyticsHeading">ANÁLISE DE DESEMPENHO</span></div>
+      <div class="workout-form analytics-filters"><label>DE <input type="date" id="analyticsFrom"></label><label>ATÉ <input type="date" id="analyticsTo"></label><button type="button" class="btn-flat outline-btn" id="analyticsClear">LIMPAR FILTROS</button></div>
+      <p class="quest-description" id="analyticsStatus" aria-live="polite"></p><div id="analyticsMetrics" class="analytics-grid"></div><h3 class="analytics-chart-heading">VOLUME POR DIA</h3><p class="quest-description">Carga × repetições · total e séries efetivas · apenas dias registrados</p><div id="analyticsVolume" class="analytics-volume" aria-live="polite"></div>
+      <h3 class="analytics-chart-heading">DISTRIBUIÇÃO POR GRUPO MUSCULAR</h3><p class="quest-description">Séries efetivas por grupo cadastrado · percentual do total · barras relativas ao maior grupo. Sem estimativa de músculos secundários.</p><div id="analyticsMuscles" class="analytics-volume" aria-live="polite"></div>
+      <h3 class="analytics-chart-heading">EVOLUÇÃO DE CARGA POR EXERCÍCIO</h3><p class="quest-description">Maior carga registrada em série efetiva por dia · mesma convenção de carga do registro original</p><label class="analytics-exercise-label" for="analyticsExercise">EXERCÍCIO</label><select id="analyticsExercise" class="analytics-exercise-select"></select><div id="analyticsExerciseProgress" class="analytics-volume" aria-live="polite"></div>
+    </section>
+    <footer>PROJECT SYSTEM · BUILD 0.7.0-alpha.4 · SEUS DADOS FICAM NESTE NAVEGADOR</footer>
   </main>
   <div id="profileModal" class="modal profile-modal"><div class="modal-content"><h4>EDITAR JOGADOR</h4><form id="profileForm"><div class="input-field"><input id="nameInput" type="text" maxlength="32" required><label for="nameInput">Nome do jogador</label></div><div class="input-field"><select id="classInput"><option value="INICIANTE">Iniciante</option><option value="GUERREIRO">Guerreiro</option><option value="SENTINELA">Sentinela</option></select><label>Classe</label></div><button class="btn system-btn" type="submit">SALVAR PERFIL</button></form></div><div class="modal-footer"><button type="button" class="modal-close btn-flat">CANCELAR</button></div></div>
 </body>

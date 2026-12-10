@@ -1,4 +1,30 @@
+## 0.7.0-alpha.4 — 2026-12-09
+- Distribuição muscular por séries efetivas, percentual e tonelagem.
+- Filtros compartilhados e estado vazio; reutilização do CSS existente.
+- Três novos testes; 54/54 aprovados. Homologação visual pendente.
+
+## 0.7.0-alpha.3 — 2026-12-08
+- Seletor de exercício e gráfico de carga máxima efetiva diária.
+- Volume efetivo e séries por dia; três novos testes.
+- Sem alterações nos módulos de jogador, missões e treinos.
+
+# Atualização 0.7.0-alpha.2 — 2026-12-07
+
+- Volume diário total e efetivo, filtros compartilhados e estado vazio.
+- Três testes de agregação, filtros e reconciliação.
+- Sem mudanças no motor de missões ou armazenamento.
+
 # Changelog
+
+## 0.7.0-alpha.1.1 — 2026-12-04
+- Correção visual dos filtros e cards analíticos, com layout responsivo.
+- JavaScript preservado; 45 testes aprovados. Homologação visual pendente.
+
+## 0.7.0-alpha.1 — 2026-12-04
+- Painel analítico somente leitura e filtros de período.
+- Três novos testes; 45 aprovados.
+- Sem mudanças no motor de missões, treinos ou armazenamento.
+- Homologação visual pendente.
 
 ## 0.6.0-rc.1 — 2026-12-04
 - Renovação diária com página aberta e antes de alterações.
