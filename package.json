@@ -1,6 +1,6 @@
 {
   "name": "system-fitness",
-  "version": "0.7.0-alpha.4",
+  "version": "0.7.0-beta.1",
   "private": true,
   "type": "module",
   "scripts": {

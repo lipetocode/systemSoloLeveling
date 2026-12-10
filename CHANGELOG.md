@@ -1,3 +1,8 @@
+## 0.7.0-beta.1 — 2026-12-10
+- Recordes de carga efetiva por exercício e histórico analítico de sessões.
+- Filtros compartilhados, estados vazios e limpeza em erro.
+- Três testes adicionais; 57/57 aprovados. Homologação em navegador pendente.
+
 ## 0.7.0-alpha.4 — 2026-12-09
 - Distribuição muscular por séries efetivas, percentual e tonelagem.
 - Filtros compartilhados e estado vazio; reutilização do CSS existente.

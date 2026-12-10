@@ -1,3 +1,7 @@
+# SYSTEM v0.7.0-beta.1 — Personal Records & Training History
+
+10/12/2026: recordes por exercício no período (maior carga efetiva, empate por repetições e data mais antiga), histórico de sessões em ordem decrescente, filtros compartilhados. Sem novas dependências ou armazenamento. Exporte os backups antes de atualizar; publique o conteúdo de SYSTEM na raiz ou abra index.html localmente. Execute `npm test`: 57/57 aprovados em Node 22.16.0 (54/54 na base). Sintaxe JS verificada; navegador e GitHub Pages não testados. Homologação: conferir recordes, empates, filtros, sessões repetidas na mesma data, edição/exclusão, estado vazio, mobile e preservação de XP.
+
 # SYSTEM v0.7.0-alpha.4 — Muscle Group Analytics
 
 09/12/2026: distribuição de séries efetivas por grupo cadastrado, percentual do total e volume efetivo (carga × repetições). Barras relativas ao grupo com mais séries. Filtros inclusivos compartilhados. Cada série conta uma vez; músculos secundários não são estimados. Grupos não informados, Corpo inteiro e Outro permanecem separados. Séries preparatórias e não classificadas não entram nesta análise. Sem alterações de armazenamento ou novas dependências.
