@@ -1,3 +1,11 @@
+## 0.8.0-alpha.2 — 2026-12-14
+
+14/12/2026: Limit Breaker (Rank C): superar a melhor marca efetiva anterior de um exercício em outro dia, por carga ou repetições em empate de carga. Relentless (Rank B): quatro semanas consecutivas de segunda a domingo com pelo menos um treino efetivo em cada, considerando a maior sequência histórica. Seis conquistas no total, recalculadas após edição/exclusão, sem XP ou novas chaves. Datas inválidas e futuras excluídas; IDs duplicados contam uma vez. Base alpha.1: 60/60 testes; nova versão: 63/63. Navegador não testado. Exporte backups, publique o conteúdo de SYSTEM na raiz ou abra index.html localmente. Homologar as duas novas conquistas, empates, lacunas semanais, edição/exclusão, mobile e offline. Recuperação, títulos e classes ainda pendentes.
+
+## 0.8.0-alpha.1 — 2026-12-11
+
+11/12/2026: base v0.7.0-beta.1 homologada pelo usuário em 10/12 (17/17). Quatro conquistas por sessões efetivas distintas por ID (1, 10, 50, 100), excluindo datas futuras, séries preparatórias e não classificadas. Progresso derivado do histórico completo, reversível após exclusão; sem XP, novas chaves ou dependências. Classes, títulos e recordes como conquistas ficam para etapas futuras. 60/60 testes Node aprovados (57/57 na base); navegador não testado nesta versão. Exporte backups, publique o conteúdo de SYSTEM na raiz ou abra index.html localmente. Homologar marcos, atualização após edição/exclusão, mobile, offline e preservação dos módulos anteriores.
+
 ## 0.7.0-beta.1 — 2026-12-10
 - Recordes de carga efetiva por exercício e histórico analítico de sessões.
 - Filtros compartilhados, estados vazios e limpeza em erro.

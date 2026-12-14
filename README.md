@@ -1,3 +1,11 @@
+# SYSTEM v0.8.0-alpha.2 — Advanced Achievements
+
+14/12/2026: Limit Breaker (Rank C): superar a melhor marca efetiva anterior de um exercício em outro dia, por carga ou repetições em empate de carga. Relentless (Rank B): quatro semanas consecutivas de segunda a domingo com pelo menos um treino efetivo em cada, considerando a maior sequência histórica. Seis conquistas no total, recalculadas após edição/exclusão, sem XP ou novas chaves. Datas inválidas e futuras excluídas; IDs duplicados contam uma vez. Base alpha.1: 60/60 testes; nova versão: 63/63. Navegador não testado. Exporte backups, publique o conteúdo de SYSTEM na raiz ou abra index.html localmente. Homologar as duas novas conquistas, empates, lacunas semanais, edição/exclusão, mobile e offline. Recuperação, títulos e classes ainda pendentes.
+
+# SYSTEM v0.8.0-alpha.1 — Achievement Foundation
+
+11/12/2026: base v0.7.0-beta.1 homologada pelo usuário em 10/12 (17/17). Quatro conquistas por sessões efetivas distintas por ID (1, 10, 50, 100), excluindo datas futuras, séries preparatórias e não classificadas. Progresso derivado do histórico completo, reversível após exclusão; sem XP, novas chaves ou dependências. Classes, títulos e recordes como conquistas ficam para etapas futuras. 60/60 testes Node aprovados (57/57 na base); navegador não testado nesta versão. Exporte backups, publique o conteúdo de SYSTEM na raiz ou abra index.html localmente. Homologar marcos, atualização após edição/exclusão, mobile, offline e preservação dos módulos anteriores.
+
 # SYSTEM v0.7.0-beta.1 — Personal Records & Training History
 
 10/12/2026: recordes por exercício no período (maior carga efetiva, empate por repetições e data mais antiga), histórico de sessões em ordem decrescente, filtros compartilhados. Sem novas dependências ou armazenamento. Exporte os backups antes de atualizar; publique o conteúdo de SYSTEM na raiz ou abra index.html localmente. Execute `npm test`: 57/57 aprovados em Node 22.16.0 (54/54 na base). Sintaxe JS verificada; navegador e GitHub Pages não testados. Homologação: conferir recordes, empates, filtros, sessões repetidas na mesma data, edição/exclusão, estado vazio, mobile e preservação de XP.
