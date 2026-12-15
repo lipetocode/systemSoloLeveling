@@ -1,3 +1,11 @@
+## v0.8.0-alpha.3.1 — Auto Equip Titles (15/12/2026)
+
+Novos títulos são equipados automaticamente. Em desbloqueios simultâneos, maior Rank vence; empate: maior requisito numérico, depois ID. A primeira abertura preserva um título válido já equipado; sem título válido, equipa o melhor disponível. Escolhas manuais (inclusive Sem título) persistem até uma conquista inédita. Títulos já vistos não voltam a ser equipados automaticamente após revogação e reconquista. A chave local `system-title-seen-v1` registra os títulos vistos; não integra o backup atual. Sem alterações em XP, atributos ou CSS.
+
+# SYSTEM v0.8.0-alpha.3 — Title System
+
+15/12/2026: seis títulos vinculados às conquistas existentes, seleção opcional no painel e exibição no perfil. Preferência local em system-title-v1, independente dos backups existentes; se o requisito deixar de ser atendido, o título é removido. Sem XP adicional, sem dependências novas. Base alpha.2: 63/63; alpha.3: 66/66 testes Node aprovados. Navegador não testado. Exporte backups antes de publicar o conteúdo de SYSTEM na raiz ou abrir index.html localmente. Homologar seleção, recarga, revogação, mobile e offline. Classes e recompensas pendentes.
+
 # SYSTEM v0.8.0-alpha.2 — Advanced Achievements
 
 14/12/2026: Limit Breaker (Rank C): superar a melhor marca efetiva anterior de um exercício em outro dia, por carga ou repetições em empate de carga. Relentless (Rank B): quatro semanas consecutivas de segunda a domingo com pelo menos um treino efetivo em cada, considerando a maior sequência histórica. Seis conquistas no total, recalculadas após edição/exclusão, sem XP ou novas chaves. Datas inválidas e futuras excluídas; IDs duplicados contam uma vez. Base alpha.1: 60/60 testes; nova versão: 63/63. Navegador não testado. Exporte backups, publique o conteúdo de SYSTEM na raiz ou abra index.html localmente. Homologar as duas novas conquistas, empates, lacunas semanais, edição/exclusão, mobile e offline. Recuperação, títulos e classes ainda pendentes.
