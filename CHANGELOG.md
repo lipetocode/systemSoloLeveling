@@ -1,3 +1,7 @@
+## v0.8.0-alpha.3.2 — Achievement CSS Hotfix (15/12/2026)
+
+Painel de conquistas com grade responsiva (3/2/1 colunas), sem rolagem interna, seletor escuro, barras em gradiente e título equipado em dourado. CSS isolado; JavaScript e armazenamento inalterados. 71/71 testes Node aprovados; validação visual em navegador pendente.
+
 ## v0.8.0-alpha.3.1 — Auto Equip Titles (15/12/2026)
 
 Novos títulos são equipados automaticamente. Em desbloqueios simultâneos, maior Rank vence; empate: maior requisito numérico, depois ID. A primeira abertura preserva um título válido já equipado; sem título válido, equipa o melhor disponível. Escolhas manuais (inclusive Sem título) persistem até uma conquista inédita. Títulos já vistos não voltam a ser equipados automaticamente após revogação e reconquista. A chave local `system-title-seen-v1` registra os títulos vistos; não integra o backup atual. Sem alterações em XP, atributos ou CSS.

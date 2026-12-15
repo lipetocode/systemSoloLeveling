@@ -93,3 +93,20 @@
 .analytics-exercise-label{display:block;color:var(--muted);font-size:.72rem;letter-spacing:1px;margin:12px 0 8px}
 select.analytics-exercise-select{display:block;width:100%;min-height:46px;padding:10px 12px;margin:0 0 14px;background:#0b172a;color:var(--text);border:1px solid #37618c;border-radius:6px;color-scheme:dark}
 .analytics-exercise-select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* v0.8.0-alpha.3.2 — achievement panel only */
+.panel[aria-labelledby="achievementHeading"]{color-scheme:dark;}
+.panel[aria-labelledby="achievementHeading"] > .quest-description{margin:12px 0 20px;line-height:1.6;}
+.panel[aria-labelledby="achievementHeading"] label[for="titleSelect"]{display:block;margin:0 0 8px;color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:1.5px;}
+#titleSelect{max-width:100%;min-height:48px;margin:0;background:linear-gradient(120deg,#142a43,#0b172a);border-color:#41688e;border-radius:8px;padding:12px 16px;color:var(--text);font-weight:600;}
+#titleSelect option{background:#0b172a;color:var(--text);}
+#titleStatus{margin:10px 0 22px;font-size:.8rem;color:var(--muted);}
+#achievementList{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-height:none;overflow:visible;}
+#achievementList .analytics-volume-row{min-width:0;min-height:124px;padding:16px;gap:10px;grid-template-rows:auto 1fr auto;background:linear-gradient(145deg,#13263e,#0b172a);border:1px solid #305275;border-radius:10px;}
+#achievementList .analytics-volume-row strong{font-size:.94rem;line-height:1.4;overflow-wrap:anywhere;}
+#achievementList .analytics-volume-row small{font-size:.78rem;line-height:1.5;color:#a6bed8;overflow-wrap:anywhere;}
+#achievementList .analytics-volume-track{height:8px;background:#263c56;}
+#achievementList .analytics-volume-bar.effective{background:linear-gradient(90deg,#4b86ff,#55d9ff);}
+#playerTitle:not(:empty){color:#f5d58b;margin-top:7px;font-weight:700;overflow-wrap:anywhere;line-height:1.5;}
+@media(max-width:900px){#achievementList{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){#achievementList{grid-template-columns:minmax(0,1fr);gap:10px;}#achievementList .analytics-volume-row{min-height:104px;padding:14px;}}

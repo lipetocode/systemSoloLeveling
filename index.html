@@ -7,18 +7,18 @@
   <title>SYSTEM | Player Status</title>
   <link rel="stylesheet" href="css/local-ui.css">
   
-  <link rel="stylesheet" href="css/style.css?v=0.8.0-alpha.3.1">
+  <link rel="stylesheet" href="css/style.css?v=0.8.0-alpha.3.2">
   <script defer src="js/local-ui.js"></script>
-  <script defer src="js/quest-engine.js?v=0.8.0-alpha.3.1"></script>
-  <script defer src="js/system-classic.js?v=0.8.0-alpha.3.1"></script>
-  <script defer src="js/workouts.js?v=0.8.0-alpha.3.1"></script>
-  <script defer src="js/analytics.js?v=0.8.0-alpha.3.1"></script>
-  <script defer src="js/achievements.js?v=0.8.0-alpha.3.1"></script>
+  <script defer src="js/quest-engine.js?v=0.8.0-alpha.3.2"></script>
+  <script defer src="js/system-classic.js?v=0.8.0-alpha.3.2"></script>
+  <script defer src="js/workouts.js?v=0.8.0-alpha.3.2"></script>
+  <script defer src="js/analytics.js?v=0.8.0-alpha.3.2"></script>
+  <script defer src="js/achievements.js?v=0.8.0-alpha.3.2"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#inicio" aria-label="SYSTEM início"><span class="brand-mark">◆</span> SYSTEM <span class="version">v0.8.0-alpha.3.1</span></a>
+      <a class="brand" href="#inicio" aria-label="SYSTEM início"><span class="brand-mark">◆</span> SYSTEM <span class="version">v0.8.0-alpha.3.2</span></a>
       <span class="connection"><span class="online-dot"></span> PLAYER ONLINE</span>
     </div>
   </header>
@@ -88,7 +88,7 @@
       <h3 class="analytics-chart-heading">HISTÓRICO DE SESSÕES</h3><p class="quest-description">Sessões da mais recente à mais antiga · filtros compartilhados.</p><div id="analyticsHistory" class="analytics-volume" aria-live="polite"></div>
     </section>
     <section class="panel workout-panel" aria-labelledby="achievementHeading"><div class="panel-heading"><span id="achievementHeading">CONQUISTAS</span></div><p class="quest-description">Marcos de sessões, recordes e consistência semanal. Progresso recalculado a partir do histórico, sem XP adicional.</p><label for="titleSelect">TÍTULO EQUIPADO</label><select id="titleSelect" class="analytics-exercise-select"><option value="">Sem título</option></select><p id="titleStatus" class="quest-description" aria-live="polite"></p><div id="achievementList" class="analytics-volume" aria-live="polite"></div></section>
-    <footer>PROJECT SYSTEM · BUILD 0.8.0-alpha.3.1 · SEUS DADOS FICAM NESTE NAVEGADOR</footer>
+    <footer>PROJECT SYSTEM · BUILD 0.8.0-alpha.3.2 · SEUS DADOS FICAM NESTE NAVEGADOR</footer>
   </main>
   <div id="profileModal" class="modal profile-modal"><div class="modal-content"><h4>EDITAR JOGADOR</h4><form id="profileForm"><div class="input-field"><input id="nameInput" type="text" maxlength="32" required><label for="nameInput">Nome do jogador</label></div><div class="input-field"><select id="classInput"><option value="INICIANTE">Iniciante</option><option value="GUERREIRO">Guerreiro</option><option value="SENTINELA">Sentinela</option></select><label>Classe</label></div><button class="btn system-btn" type="submit">SALVAR PERFIL</button></form></div><div class="modal-footer"><button type="button" class="modal-close btn-flat">CANCELAR</button></div></div>
 </body>
