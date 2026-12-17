@@ -1,3 +1,7 @@
+## v0.8.0-alpha.4 — Class Awakening (17/12/2026)
+
+Motor de classes e seleção básica no perfil: Iniciante até 10, escolha primária a partir de 11, especialização a partir de 25 e classe suprema a partir de 51. Escolhas confirmadas e armazenadas em classChoice no estado do jogador, incluído no backup existente. Classes antigas não são convertidas automaticamente: escolha novamente quando elegível. Redução de nível por reversão de XP altera a classe exibida, mas preserva escolhas. Sem alteração de XP ou atributos. Artes e interface cinematográfica pendentes. 78/78 testes Node 22.16.0 aprovados (7 novos testes do motor); navegador, backup completo e GitHub Pages ainda não homologados. Exporte jogador e treinos antes de atualizar; publique o conteúdo da pasta SYSTEM na raiz do repositório ou abra index.html localmente.
+
 ## v0.8.0-alpha.3.2 — Achievement CSS Hotfix (15/12/2026)
 
 Painel de conquistas com grade responsiva (3/2/1 colunas), sem rolagem interna, seletor escuro, barras em gradiente e título equipado em dourado. CSS isolado; JavaScript e armazenamento inalterados. 71/71 testes Node aprovados; validação visual em navegador pendente.

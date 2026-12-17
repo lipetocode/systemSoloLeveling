@@ -39,7 +39,7 @@ function loadState(storage=localStorage) {
     const state={...defaults(),...raw};
     if(!['xp','totalXp','totalQuests'].every(k=>Number.isSafeInteger(state[k]) && state[k]>=0)) return defaults();
     state.name=typeof state.name==='string' && state.name.trim()?state.name.slice(0,32):'Caçador';
-    state.playerClass=['INICIANTE','GUERREIRO','SENTINELA'].includes(state.playerClass)?state.playerClass:'INICIANTE';
+    state.classChoice=SystemClasses.normalize(state.classChoice);
     state.history=Array.isArray(state.history)?state.history.filter(e=>e && typeof e.day==='string' && typeof e.mission==='string' && Number.isSafeInteger(e.delta)).slice(0,30):[];
     const bonusKeys=['strength','endurance','agility','discipline'];
     state.bonuses=Object.fromEntries(bonusKeys.map(k=>[k,Number.isSafeInteger(state.bonuses?.[k])&&state.bonuses[k]>=0&&state.bonuses[k]<=100000?state.bonuses[k]:0]));
@@ -75,13 +75,12 @@ function attributesFor(level, bonuses = {}) {
 
 function playerView(state) {
   const progress=progressFor(state.xp);
-  return {...progress,attributes:attributesFor(progress.level,state.bonuses),name:state.name,playerClass:state.playerClass};
+  return {...progress,attributes:attributesFor(progress.level,state.bonuses),name:state.name,playerClass:SystemClasses.view(state.classChoice,progress.level).name};
 }
-function editPlayer(state,name,playerClass) {
+function editPlayer(state,name) {
   const clean=name.trim().slice(0,32);
   if(!clean) throw new Error('Nome obrigatório');
-  if(!['INICIANTE','GUERREIRO','SENTINELA'].includes(playerClass)) throw new Error('Classe inválida');
-  return {...state,name:clean,playerClass};
+  return {...state,name:clean};
 }
 
 function exportBackup(state){return JSON.stringify({format:'system-backup',version:1,exportedAt:new Date().toISOString(),state},null,2);}
@@ -111,6 +110,11 @@ function render(){
   $('recoveryCheck').checked=state.questEngine?.days?.[localDay()]?.recovery===true;
   $('playerName').textContent=p.name;
   $('playerClass').textContent=`CLASSE: ${p.playerClass}`;
+  const choices=$('classChoices');choices.replaceChildren();
+  for(const option of SystemClasses.view(state.classChoice,p.level).options){
+    const button=document.createElement('button');button.type='button';button.className='btn-flat outline-btn';button.textContent=option.name;
+    button.addEventListener('click',()=>{if(!confirm('Confirmar escolha permanente: '+option.name+'?'))return;try{const next={...state,classChoice:SystemClasses.choose(state.classChoice,progressFor(state.xp).level,option.id)};if(!saveState(next))throw Error('Não foi possível salvar a escolha');state=next;render();}catch(e){M.toast({html:e.message});}});choices.append(button);
+  }
   $('level').textContent=p.level;
   $('nextLevel').textContent=`NÍVEL ${p.level+1}`;
   $('xpLabel').textContent=`${p.xp} / ${p.required} XP`;
@@ -147,13 +151,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   M.Modal.init(document.querySelectorAll('.modal'));
   M.FormSelect.init(document.querySelectorAll('select'));
   $('editProfile').addEventListener('click',()=>{
-    $('nameInput').value=state.name;$('classInput').value=state.playerClass;
-    const select=M.FormSelect.getInstance($('classInput'));if(select)select.destroy();M.FormSelect.init($('classInput'));
+    $('nameInput').value=state.name;
     M.updateTextFields();M.Modal.getInstance($('profileModal')).open();
   });
   $('profileForm').addEventListener('submit',event=>{
     event.preventDefault();
-    try {state=editPlayer(state,$('nameInput').value,$('classInput').value);} catch(err){M.toast({html:err.message});return;}
+    try {state=editPlayer(state,$('nameInput').value);} catch(err){M.toast({html:err.message});return;}
     persist();render();M.Modal.getInstance($('profileModal')).close();M.toast({html:'Perfil atualizado!'});
   });
   $('recoveryCheck').addEventListener('change',e=>{state=SystemQuestEngine.update(state,localDay(),e.target.checked);persist();render();});

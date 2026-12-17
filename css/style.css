@@ -110,3 +110,8 @@ select.analytics-exercise-select{display:block;width:100%;min-height:46px;paddin
 #playerTitle:not(:empty){color:#f5d58b;margin-top:7px;font-weight:700;overflow-wrap:anywhere;line-height:1.5;}
 @media(max-width:900px){#achievementList{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){#achievementList{grid-template-columns:minmax(0,1fr);gap:10px;}#achievementList .analytics-volume-row{min-height:104px;padding:14px;}}
+
+/* Class awakening: compact local controls */
+.class-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.class-choices:empty{display:none}
+.class-choices button{height:auto;min-height:36px;white-space:normal;text-align:left;line-height:1.4;padding:8px 12px;max-width:100%}
