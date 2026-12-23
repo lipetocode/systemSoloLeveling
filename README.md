@@ -1,3 +1,9 @@
+## 23/12/2026 — Regressão de classes (v0.8.0-alpha.4)
+
+- Dois novos testes: bloqueio de escolhas após redução de nível nas três famílias e sequência obrigatória de escolhas para jogadores antigos de nível alto. 80/80 testes Node aprovados.
+- Código funcional, CSS e armazenamento inalterados. Homologação integrada de 21/12: 18/18 informados pelo usuário; artes definitivas ainda ausentes no pacote local. Comparação remota bloqueada por DNS; navegador não retestado.
+- Antes de publicar, conferir a versão remota e exportar backups. Atualização limitada a testes e documentação.
+
 ## 22/12/2026 — Consolidação documental da v0.8.0-alpha.4
 
 - Homologação integrada informada pelo usuário em 21/12: 18/18 critérios aprovados, incluindo navegador, GitHub Pages, mobile, persistência e backups.
