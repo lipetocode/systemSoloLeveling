@@ -1,3 +1,33 @@
+## 30/12/2026 — Revisão de homologação final (v0.8.0-alpha.4)
+
+- Base: SYSTEM-29-12.zip, CRC íntegro. Node.js v22.16.0: 80/80 testes aprovados, zero falhas ou ignorados; 20/20 arquivos JS/CJS/MJS com sintaxe válida; 9/9 referências locais de scripts e CSS existentes (parâmetros de consulta desconsiderados na inspeção estática).
+- Homologação integrada de 21/12: 18/18 informados pelo usuário. O ZIP recuperado não contém as 16 artes definitivas. Busca pública sem correspondência exata; Git remoto bloqueado por DNS. Não houve teste em navegador nem publicação.
+- Revisão exclusivamente documental. Manter alpha.4 até reconciliar a base remota, confirmar artes, testar file:// e GitHub Pages e obter aceite final. Exportar backups antes de atualizar. Não sobrescrever uma versão remota mais recente.
+
+## 29/12/2026 — Gate de lançamento (v0.8.0-alpha.4)
+
+- Base recuperada: SYSTEM-28-12.zip; CRC íntegro. Node.js v22.16.0: 80/80 testes aprovados, zero falhas ou ignorados; 20 arquivos JS/CJS/MJS com sintaxe válida. As 9 referências locais de scripts e folhas de estilo do index.html existem no pacote (verificação estática, não teste de navegador).
+- Revisão exclusivamente documental. Homologação de 21/12: 18/18 informados pelo usuário; artes definitivas ausentes no ZIP local. Busca pública sem correspondência exata e Git remoto bloqueado por DNS. Não houve teste de navegador nem publicação.
+- Decisão: manter alpha.4; não promover a RC ou 1.0 sem reconciliar o código remoto e as artes, testar file:// e GitHub Pages e obter aceite final. Exportar backups antes de atualizar.
+
+## 28/12/2026 — Avaliação de lançamento (v0.8.0-alpha.4)
+
+- Base recuperada: SYSTEM-25-12.zip. Node.js v22.16.0: 80/80 testes aprovados, zero falhas ou ignorados; sintaxe de 20 arquivos JS/CJS/MJS aprovada.
+- Revisão exclusivamente documental. Homologação de 21/12: 18/18 informados pelo usuário. As 16 artes não constam no pacote local; comparação remota bloqueada por DNS. Navegador e GitHub Pages não retestados.
+- Release Candidate não liberado. Antes de publicar, reconciliar a base remota, confirmar artes e executar homologação final com backup e restauração. Não sobrescrever arquivos remotos mais recentes.
+
+## 25/12/2026 — Encerramento dos testes integrados (v0.8.0-alpha.4)
+
+- Base: SYSTEM-24-12.zip, integridade CRC confirmada. Node.js v22.16.0: 80/80 testes aprovados, zero falhas ou ignorados; sintaxe de 20 arquivos JS/CJS/MJS aprovada.
+- Revisão documental, sem alterações funcionais. Homologação de 21/12: 18/18 informados pelo usuário. As 16 artes definitivas não estão no ZIP local; comparação remota bloqueada por DNS. Navegador não retestado.
+- Release Candidate condicionado à reconciliação com a versão remota, confirmação das artes e validação final. Exportar backups antes de atualizar; não sobrescrever arquivos remotos mais recentes.
+
+## 24/12/2026 — Revalidação pré-release (v0.8.0-alpha.4)
+
+- Base recuperada: SYSTEM-2312.zip (23/12). Node.js v22.16.0: `npm test`, 80/80 aprovados, zero falhas ou testes ignorados. Sintaxe dos arquivos JavaScript e testes verificada com `node --check`.
+- Revisão exclusivamente documental; código, CSS e testes preservados. Homologação do usuário de 21/12: 18/18; as 16 artes não estão no pacote local. Git remoto inacessível por DNS; navegador e GitHub Pages não retestados.
+- Não sobrescrever uma versão remota mais recente. Exportar backups e reconciliar as artes antes da publicação definitiva.
+
 ## 23/12/2026 — Regressão de classes (v0.8.0-alpha.4)
 
 - Dois novos testes: bloqueio de escolhas após redução de nível nas três famílias e sequência obrigatória de escolhas para jogadores antigos de nível alto. 80/80 testes Node aprovados.
